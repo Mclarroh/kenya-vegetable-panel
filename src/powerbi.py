@@ -115,16 +115,19 @@ def button(k):
     active=k==j
     face=forest if active else '#E1EBDF'
     color=white if active else forest
-    def states(**style_args):
-        return [dict(**style(**style_args),selector={'id':'default'})]
+    # Desktop reads the visibility switches outside state-specific selectors.
+    def states(visible,**props):
+        return [style(show=visible,**props),
+                dict(**style(**props),selector={'id':'default'})] if props else fmt(show=visible)
     obj=dict(shape=fmt(tileShape='rectangleRounded',rectangleRoundedCurve=12),
-             text=states(show=True,text=nav[k],fontColor=color,fontSize=13,bold=True,
+             text=states(True,text=nav[k],fontColor=color,fontSize=13,bold=True,
                          horizontalAlignment='center',fontFamily='Segoe UI'),
-             fill=states(show=True,fillColor=face,transparency=0),icon=states(show=False),
-             outline=states(show=False))
-    obj['fill'].append(dict(**style(show=True,fillColor=green,transparency=0),selector={'id':'hover'}))
-    obj['text'].append(dict(**style(show=True,text=nav[k],fontColor=white,fontSize=13,bold=True),selector={'id':'hover'}))
-    put(10+k,'actionButton',(780+k*188,21,176,51),obj,'Open '+nav[k],bg=paper,border=False,link=pages[k])
+             fill=states(True,fillColor=face,transparency=0),icon=states(False),
+             outline=states(False))
+    for state in ['hover','selected']:
+        obj['fill'].append(dict(**style(fillColor=green,transparency=0),selector={'id':state}))
+        obj['text'].append(dict(**style(text=nav[k],fontColor=white,fontSize=13,bold=True),selector={'id':state}))
+    put(10+k,'actionButton',(780+k*188,21,176,51),obj,'Open '+nav[k],bg=face,border=False,link=pages[k])
 
 def chart(i,title,m):
     bar=i==0

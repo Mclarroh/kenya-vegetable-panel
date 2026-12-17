@@ -81,6 +81,16 @@ class PanelTests(unittest.TestCase):
                     link=visual['visualContainerObjects']['visualLink'][0]['properties']
                     self.assertEqual(link['type']['expr']['Literal']['Value'],"'PageNavigation'")
                     targets.append(link['navigationSection']['expr']['Literal']['Value'].strip("'"))
+                    destination=json.loads((pages/targets[-1]/'page.json').read_text())['displayName']
+                    for key in ('text','fill','icon','outline'):
+                        entries=visual['objects'][key]
+                        base,=[e['properties'] for e in entries if 'selector' not in e]
+                        self.assertEqual(base['show']['expr']['Literal']['Value'],
+                                         'true' if key in ('text','fill') else 'false')
+                        if key=='text':
+                            for entry in entries:
+                                label=entry['properties']['text']['expr']['Literal']['Value']
+                                self.assertEqual(label,repr(destination))
                     continue
                 if kind=='textbox':
                     continue
