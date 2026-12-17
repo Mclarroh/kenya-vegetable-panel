@@ -16,9 +16,17 @@ To update, close Desktop, rerun src/panel.py and src/powerbi.py from the root, r
 
 ## Native Power BI Desktop verification
 
-The executive layout uses the same semantic model as the original. After refresh, check that each button opens the intended page and that selecting baseline leaves the four cards unchanged. The expected retained counts are 1,244 households, 498 vendors and 49 intermediaries. Check the labels and table widths at your usual zoom. Native visual verification of the redesign is pending.
+On 17 December 2026, Power BI Desktop screenshots of the [executive layout](https://github.com/Mclarroh/kenya-vegetable-panel/tree/8a3b87915adafe6080aaf6e0b39ed4885eb8dfb4) showed all three pages with labelled buttons, the correct active page, four KPI cards, four charts and a table on each page. The displayed follow-up 2 figures agree with the [synthetic indicator matrix](../outputs/indicators.csv).
 
-On 17 December 2026 the Household, Vendor and Intermediary pages loaded after refresh. The Desktop query returned **PASS** with 27 indicator rows, 99 checks and zero failures for [the tested project](https://github.com/Mclarroh/kenya-vegetable-panel/tree/6c54463e4f7933b0cb7cc9622c6702a775040430).
+| Page | Originals retained | Retention | Weighted mean across all interviews | Paired change from baseline |
+|---|---:|---:|---:|---:|
+| Households | 1,244 of 1,500 | 82.9% | 4.12 days/week | +0.35 days/week |
+| Vendors | 498 of 600 | 83.0% | KES 16,217.74/week | +KES 793.76/week |
+| Intermediaries | 49 of 60 | 81.7% | 1,130.89 kg/week | +58.17 kg/week |
+
+The screenshots document rendering. To check interactions, Ctrl + click each destination in Desktop and select a baseline point on a chart. The four cards should still show follow-up 2. Clear the selection before moving on.
+
+The executive layout retains the original semantic model. On 17 December 2026 the Household, Vendor and Intermediary pages loaded after refresh. The Desktop query returned **PASS** with 27 indicator rows, 99 checks and zero failures for [the tested project](https://github.com/Mclarroh/kenya-vegetable-panel/tree/6c54463e4f7933b0cb7cc9622c6702a775040430).
 
 To reproduce, open DAX query view after refreshing the model. Create a new query, paste the entire [verification query](../tests/powerbi.dax) and select **Run**. The query evaluates 33 measures for each of three rounds against fixed reference values from the original synthetic indicator matrix. A blank result or an absolute difference greater than 0.000001 fails a check. Review the Failed checks column if a measure differs.
 

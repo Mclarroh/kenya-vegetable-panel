@@ -49,7 +49,7 @@ Rscript src/replicate.R
 | Power BI | [Open project locally](powerbi/Vegetables.pbip) | Three pages with 12 KPI cards, 12 charts, three tables and 33 DAX measures. Open the extracted project on Windows, then refresh |
 | Tests | [Quality checks](tests/test_panel.py) | Rejects duplicate IDs, invalid responses and broken links. Checks replacement exclusion, weights, Stata export and embedded report data |
 
-**Verification as of 17 December 2026.** Python and base R 4.6.0 (webR) executed successfully. The two implementations agreed on retention counts, all-interview means, paired changes and response-adjusted changes within 0.0000001. Stata data round-tripped through pandas. Power BI report JSON passed schema validation. All three pages of the original layout rendered in Power BI Desktop. The redesigned report uses the same model and awaits a Desktop rendering check. The [DAX verification query](tests/powerbi.dax) passed **99 of 99 checks** across 27 indicator rows. Native execution of the Stata do-file is still pending.
+**Verification as of 17 December 2026.** Python and base R 4.6.0 (webR) executed successfully. The two implementations agreed on retention counts, all-interview means, paired changes and response-adjusted changes within 0.0000001. Stata data round-tripped through pandas. Power BI report JSON passed schema validation. Power BI Desktop screenshots confirmed that the [three redesigned pages](powerbi/README.md#native-power-bi-desktop-verification) rendered with labelled navigation, KPI cards, charts and tables. On the unchanged model, the earlier [DAX verification query](tests/powerbi.dax) passed **99 of 99 checks** across 27 indicator rows. Native execution of the Stata do-file is still pending.
 
 ## Explore the files
 
