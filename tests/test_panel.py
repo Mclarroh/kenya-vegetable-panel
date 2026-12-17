@@ -57,13 +57,49 @@ class PanelTests(unittest.TestCase):
         encoded=tab['partitions'][0]['source']['expression'][1].split('"')[1]
         self.assertEqual(base64.b64decode(encoded),(OUT/'indicators.csv').read_bytes())
         names={m['name'] for m in tab['measures']}
-        views=list((ROOT/'powerbi').rglob('visual.json'))
-        self.assertEqual(len(views),15)
-        for path in views:
-            fields=json.loads(path.read_text())['visual']['query']['queryState']
-            for role in fields.values():
-                for f in role['projections']:
-                    if 'Measure' in f['field']:
-                        self.assertIn(f['field']['Measure']['Property'],names)
+        self.assertEqual(len(names),33)
+        pages=ROOT/'powerbi/Vegetables.Report/definition/pages'
+        order=json.loads((pages/'pages.json').read_text())['pageOrder']
+        self.assertEqual(len(set(order)),3)
+        bound=set()
+        for page in order:
+            spec=json.loads((pages/page/'page.json').read_text())
+            views=[json.loads(p.read_text()) for p in (pages/page).rglob('visual.json')]
+            self.assertEqual(len(views),15)
+            targets,boxes,cards,sources=[],[],set(),set()
+            for view in views:
+                pos=view['position']
+                x,y=pos['x'],pos['y']
+                right,bottom=x+pos['width'],y+pos['height']
+                self.assertTrue(0<=x<right<=spec['width'] and 0<=y<bottom<=spec['height'])
+                for a,b,c,d in boxes:
+                    self.assertTrue(right<=a or bottom<=b or c<=x or d<=y,view['name'])
+                boxes.append((x,y,right,bottom))
+                visual=view['visual']
+                kind=visual['visualType']
+                if kind=='actionButton':
+                    link=visual['visualContainerObjects']['visualLink'][0]['properties']
+                    self.assertEqual(link['type']['expr']['Literal']['Value'],"'PageNavigation'")
+                    targets.append(link['navigationSection']['expr']['Literal']['Value'].strip("'"))
+                    continue
+                if kind=='textbox':
+                    continue
+                if kind=='card':
+                    cards.add(view['name'])
+                    f=view['filterConfig']['filters'][0]
+                    self.assertEqual(f['field']['Column']['Property'],'wave')
+                    condition=f['filter']['Where'][0]['Condition']['In']
+                    self.assertEqual(condition['Values'],[[{'Literal':{'Value':'2L'}}]])
+                else:
+                    sources.add(view['name'])
+                for role in visual['query']['queryState'].values():
+                    for proj in role['projections']:
+                        if 'Measure' in proj['field']:
+                            bound.add(proj['field']['Measure']['Property'])
+            self.assertCountEqual(targets,order)
+            self.assertEqual((len(cards),len(sources)),(4,5))
+            self.assertEqual({(i['source'],i['target']) for i in spec['visualInteractions']
+                              if i['type']=='NoFilter'}, {(s,c) for s in sources for c in cards})
+        self.assertEqual(bound,names)
 
 if __name__=='__main__': unittest.main()

@@ -46,10 +46,10 @@ Rscript src/replicate.R
 | Python | [Generator and estimator](src/panel.py) | Generates interviews, linked CSV, Stata dataset, response cells, diagnostics and intervals |
 | R | [Independent replication](src/replicate.R) | Rebuilds matches from raw IDs and checks four fields on all 27 rows |
 | Stata | [Replication do-file](src/replicate.do) | Run in a fresh Stata 16+ session from the root with `do src/replicate.do`. Clears current data. Checks panel and survey estimates |
-| Power BI | [Open project locally](powerbi/Vegetables.pbip) | Three cohort pages, 15 visuals and 33 DAX measures. Open the extracted project on Windows, then refresh |
+| Power BI | [Open project locally](powerbi/Vegetables.pbip) | Three pages with 12 KPI cards, 12 charts, three tables and 33 DAX measures. Open the extracted project on Windows, then refresh |
 | Tests | [Quality checks](tests/test_panel.py) | Rejects duplicate IDs, invalid responses and broken links. Checks replacement exclusion, weights, Stata export and embedded report data |
 
-**Verification as of 17 December 2026.** Python and base R 4.6.0 (webR) executed successfully. The two implementations agreed on retention counts, all-interview means, paired changes and response-adjusted changes within 0.0000001. Stata data round-tripped through pandas. Power BI report JSON passed schema validation. All three pages rendered in Power BI Desktop. The [DAX verification query](tests/powerbi.dax) passed **99 of 99 checks** across 27 indicator rows. Native execution of the Stata do-file is still pending.
+**Verification as of 17 December 2026.** Python and base R 4.6.0 (webR) executed successfully. The two implementations agreed on retention counts, all-interview means, paired changes and response-adjusted changes within 0.0000001. Stata data round-tripped through pandas. Power BI report JSON passed schema validation. All three pages of the original layout rendered in Power BI Desktop. The redesigned report uses the same model and awaits a Desktop rendering check. The [DAX verification query](tests/powerbi.dax) passed **99 of 99 checks** across 27 indicator rows. Native execution of the Stata do-file is still pending.
 
 ## Explore the files
 

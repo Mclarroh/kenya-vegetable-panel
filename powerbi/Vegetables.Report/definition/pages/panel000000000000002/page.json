@@ -1,8 +1,136 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
   "name": "panel000000000000002",
-  "displayName": "Intermediary | Synthetic",
-  "width": 1280,
-  "height": 720,
+  "displayName": "Intermediaries",
+  "width": 1360,
+  "height": 920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F2F5EF'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "panel00000000000000200",
+      "target": "panel00000000000000205",
+      "type": "NoFilter"
+    },
+    {
+      "source": "panel00000000000000200",
+      "target": "panel00000000000000206",
+      "type": "NoFilter"
+    },
+    {
+      "source": "panel00000000000000200",
+      "target": "panel00000000000000207",
+      "type": "NoFilter"
+    },
+    {
+      "source": "panel00000000000000200",
+      "target": "panel00000000000000208",
+      "type": "NoFilter"
+    },
+    {
+      "source": "panel00000000000000201",
+      "target": "panel00000000000000205",
+      "type": "NoFilter"
+    },
+    {
+      "source": "panel00000000000000201",
+      "target": "panel00000000000000206",
+      "type": "NoFilter"
+    },
+    {
+      "source": "panel00000000000000201",
+      "target": "panel00000000000000207",
+      "type": "NoFilter"
+    },
+    {
+      "source": "panel00000000000000201",
+      "target": "panel00000000000000208",
+      "type": "NoFilter"
+    },
+    {
+      "source": "panel00000000000000202",
+      "target": "panel00000000000000205",
+      "type": "NoFilter"
+    },
+    {
+      "source": "panel00000000000000202",
+      "target": "panel00000000000000206",
+      "type": "NoFilter"
+    },
+    {
+      "source": "panel00000000000000202",
+      "target": "panel00000000000000207",
+      "type": "NoFilter"
+    },
+    {
+      "source": "panel00000000000000202",
+      "target": "panel00000000000000208",
+      "type": "NoFilter"
+    },
+    {
+      "source": "panel00000000000000203",
+      "target": "panel00000000000000205",
+      "type": "NoFilter"
+    },
+    {
+      "source": "panel00000000000000203",
+      "target": "panel00000000000000206",
+      "type": "NoFilter"
+    },
+    {
+      "source": "panel00000000000000203",
+      "target": "panel00000000000000207",
+      "type": "NoFilter"
+    },
+    {
+      "source": "panel00000000000000203",
+      "target": "panel00000000000000208",
+      "type": "NoFilter"
+    },
+    {
+      "source": "panel00000000000000204",
+      "target": "panel00000000000000205",
+      "type": "NoFilter"
+    },
+    {
+      "source": "panel00000000000000204",
+      "target": "panel00000000000000206",
+      "type": "NoFilter"
+    },
+    {
+      "source": "panel00000000000000204",
+      "target": "panel00000000000000207",
+      "type": "NoFilter"
+    },
+    {
+      "source": "panel00000000000000204",
+      "target": "panel00000000000000208",
+      "type": "NoFilter"
+    }
+  ],
   "displayOption": "FitToPage"
 }
