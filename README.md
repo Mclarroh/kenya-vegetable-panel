@@ -49,7 +49,7 @@ Rscript src/replicate.R
 | Power BI | [Open project locally](powerbi/Vegetables.pbip) | Three cohort pages, 15 visuals and 33 DAX measures. Open the extracted project on Windows, then refresh |
 | Tests | [Quality checks](tests/test_panel.py) | Rejects duplicate IDs, invalid responses and broken links. Checks replacement exclusion, weights, Stata export and embedded report data |
 
-**Verification at release.** Python and base R 4.6.0 (webR) executed successfully. The two implementations agreed on retention counts, all-interview means, paired changes and response-adjusted changes within 0.0000001. Stata data round-tripped through pandas. Power BI report JSON passed schema validation. The Stata do-file and Power BI Desktop rendering remain untested in their native applications.
+**Verification as of 17 December 2026.** Python and base R 4.6.0 (webR) executed successfully. The two implementations agreed on retention counts, all-interview means, paired changes and response-adjusted changes within 0.0000001. Stata data round-tripped through pandas. Power BI report JSON passed schema validation. All three pages rendered in Power BI Desktop. The [DAX verification query](tests/powerbi.dax) passed **99 of 99 checks** across 27 indicator rows. Native execution of the Stata do-file is still pending.
 
 ## Explore the files
 

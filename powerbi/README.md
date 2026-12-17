@@ -6,4 +6,12 @@ There is one page each for households, vendors and intermediaries. The first cha
 
 The Power Query M source embeds outputs/indicators.csv as a UTF-8 base64 snapshot for portability. No local path, gateway or cloud connection is needed. The table has 27 rows at cohort × round × metric grain. DAX measures select one indicator and expect a single round. Totals across rounds intentionally return blank when multiple values occur. These are precomputed statistical estimates. Filtering summary rows cannot recompute standard errors or subgroup estimates.
 
-To update, close Desktop, rerun src/panel.py and src/powerbi.py from the root, reopen and refresh. The generator rewrites project definitions, so save manual changes elsewhere first. If project import is unsupported, import outputs/indicators.csv directly into Desktop with decimal point locale. Filter to exactly one metric and use wave as the axis with all_mean as the value. Compare against outputs/retention.csv and the README. The native project has been schema-checked but has not been opened in Desktop.
+To update, close Desktop, rerun src/panel.py and src/powerbi.py from the root, reopen and refresh. The generator rewrites project definitions, so save manual changes elsewhere first. If project import is unsupported, import outputs/indicators.csv directly into Desktop with decimal point locale. Filter to exactly one metric and use wave as the axis with all_mean as the value. Compare against outputs/retention.csv and the README.
+
+## Native Power BI Desktop verification
+
+On 17 December 2026 the Household, Vendor and Intermediary pages loaded after refresh. The Desktop query returned **PASS** with 27 indicator rows, 99 checks and zero failures for [the tested project](https://github.com/Mclarroh/kenya-vegetable-panel/tree/6c54463e4f7933b0cb7cc9622c6702a775040430).
+
+To reproduce, open DAX query view after refreshing the model. Create a new query, paste the entire [verification query](../tests/powerbi.dax) and select **Run**. The query evaluates 33 measures for each of three rounds against fixed reference values from the original synthetic indicator matrix. A blank result or an absolute difference greater than 0.000001 fails a check. Review the Failed checks column if a measure differs.
+
+The check covers the model values under round filters. It does not test every visual interaction, independently validate the underlying statistical methods or execute Stata. If the data change, investigate differences before revising the reference values.
