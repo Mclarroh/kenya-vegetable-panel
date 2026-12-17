@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.Rhistory
+.RData
+*.log
+*.smcl
+.pbi/
+*.pbix
+.DS_Store

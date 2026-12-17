@@ -1,0 +1,20 @@
+name: Panel checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  reproducibility:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: |
+          python src/panel.py
+          python src/powerbi.py
+          python src/figure.py
+          python -m unittest discover -s tests -v
+      - uses: r-lib/actions/setup-r@v2
+      - run: Rscript src/replicate.R

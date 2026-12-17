@@ -1,0 +1,303 @@
+{
+  "name": "Vegetables",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Indicators",
+        "columns": [
+          {
+            "name": "cohort",
+            "dataType": "string",
+            "sourceColumn": "cohort",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "wave",
+            "dataType": "int64",
+            "sourceColumn": "wave",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "metric",
+            "dataType": "string",
+            "sourceColumn": "metric",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "interviews",
+            "dataType": "int64",
+            "sourceColumn": "interviews",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "retained",
+            "dataType": "int64",
+            "sourceColumn": "retained",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "replacements",
+            "dataType": "int64",
+            "sourceColumn": "replacements",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "returned",
+            "dataType": "int64",
+            "sourceColumn": "returned",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "retention",
+            "dataType": "double",
+            "sourceColumn": "retention",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "all_mean",
+            "dataType": "double",
+            "sourceColumn": "all_mean",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "paired_base",
+            "dataType": "double",
+            "sourceColumn": "paired_base",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "paired_now",
+            "dataType": "double",
+            "sourceColumn": "paired_now",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "change",
+            "dataType": "double",
+            "sourceColumn": "change",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ci_low",
+            "dataType": "double",
+            "sourceColumn": "ci_low",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ci_high",
+            "dataType": "double",
+            "sourceColumn": "ci_high",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "adjusted",
+            "dataType": "double",
+            "sourceColumn": "adjusted",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sensitivity",
+            "dataType": "double",
+            "sourceColumn": "sensitivity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Round",
+            "dataType": "string",
+            "sourceColumn": "Round",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Household retention",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[retention]), Indicators[metric] = \"veg_days\")",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Vegetable days per week",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[all_mean]), Indicators[metric] = \"veg_days\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Purchase trips per week",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[all_mean]), Indicators[metric] = \"purchases\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Weekly spending (KES)",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[all_mean]), Indicators[metric] = \"spend_kes\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Household Original",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[retained]), Indicators[metric] = \"veg_days\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Household Substitutes",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[replacements]), Indicators[metric] = \"veg_days\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Household Rejoined",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[returned]), Indicators[metric] = \"veg_days\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Household Change",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[change]), Indicators[metric] = \"veg_days\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Household Lower",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[ci_low]), Indicators[metric] = \"veg_days\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Household Upper",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[ci_high]), Indicators[metric] = \"veg_days\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Household Adjusted",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[adjusted]), Indicators[metric] = \"veg_days\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Vendor retention",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[retention]), Indicators[metric] = \"sales_kes\")",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Weekly sales (KES)",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[all_mean]), Indicators[metric] = \"sales_kes\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Monthly suppliers",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[all_mean]), Indicators[metric] = \"sources\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Stock lost (%)",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[all_mean]), Indicators[metric] = \"loss_pct\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Vendor Original",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[retained]), Indicators[metric] = \"sales_kes\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Vendor Substitutes",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[replacements]), Indicators[metric] = \"sales_kes\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Vendor Rejoined",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[returned]), Indicators[metric] = \"sales_kes\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Vendor Change",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[change]), Indicators[metric] = \"sales_kes\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Vendor Lower",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[ci_low]), Indicators[metric] = \"sales_kes\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Vendor Upper",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[ci_high]), Indicators[metric] = \"sales_kes\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Vendor Adjusted",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[adjusted]), Indicators[metric] = \"sales_kes\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Intermediary retention",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[retention]), Indicators[metric] = \"volume_kg\")",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Weekly volume (kg)",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[all_mean]), Indicators[metric] = \"volume_kg\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Outlets per week",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[all_mean]), Indicators[metric] = \"outlets\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Delay per delivery (hours)",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[all_mean]), Indicators[metric] = \"delay_hours\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Intermediary Original",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[retained]), Indicators[metric] = \"volume_kg\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Intermediary Substitutes",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[replacements]), Indicators[metric] = \"volume_kg\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Intermediary Rejoined",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[returned]), Indicators[metric] = \"volume_kg\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Intermediary Change",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[change]), Indicators[metric] = \"volume_kg\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Intermediary Lower",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[ci_low]), Indicators[metric] = \"volume_kg\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Intermediary Upper",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[ci_high]), Indicators[metric] = \"volume_kg\")",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Intermediary Adjusted",
+            "expression": "CALCULATE(SELECTEDVALUE(Indicators[adjusted]), Indicators[metric] = \"volume_kg\")",
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Indicators",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Binary.FromText(\"Y29ob3J0LHdhdmUsbWV0cmljLGludGVydmlld3MscmV0YWluZWQscmVwbGFjZW1lbnRzLHJldHVybmVkLHJldGVudGlvbixhbGxfbWVhbixwYWlyZWRfYmFzZSxwYWlyZWRfbm93LGNoYW5nZSxjaV9sb3csY2lfaGlnaCxhZGp1c3RlZCxzZW5zaXRpdml0eQpIb3VzZWhvbGQsMCx2ZWdfZGF5cywxNTAwLDE1MDAsMCwwLDEuMDAwMDAwMDAwMCwzLjc0NjEzMzMzMzMsMy43NDYxMzMzMzMzLDMuNzQ2MTMzMzMzMywwLjAwMDAwMDAwMDAsMC4wMDAwMDAwMDAwLDAuMDAwMDAwMDAwMCwwLjAwMDAwMDAwMDAsMC4wMDAwMDAwMDAwCkhvdXNlaG9sZCwwLHB1cmNoYXNlcywxNTAwLDE1MDAsMCwwLDEuMDAwMDAwMDAwMCwzLjExMDY2NjY2NjcsMy4xMTA2NjY2NjY3LDMuMTEwNjY2NjY2NywwLjAwMDAwMDAwMDAsMC4wMDAwMDAwMDAwLDAuMDAwMDAwMDAwMCwwLjAwMDAwMDAwMDAsMC4wMDAwMDAwMDAwCkhvdXNlaG9sZCwwLHNwZW5kX2tlcywxNTAwLDE1MDAsMCwwLDEuMDAwMDAwMDAwMCw1NTUuMDY4ODAwMDAwMCw1NTUuMDY4ODAwMDAwMCw1NTUuMDY4ODAwMDAwMCwwLjAwMDAwMDAwMDAsMC4wMDAwMDAwMDAwLDAuMDAwMDAwMDAwMCwwLjAwMDAwMDAwMDAsMC4wMDAwMDAwMDAwCkhvdXNlaG9sZCwxLHZlZ19kYXlzLDE1MDAsMTI4MywyMTcsMCwwLjg1NTMzMzMzMzMsMy45NTI4MDAwMDAwLDMuODA5ODE5NzYzOCwzLjk2Mzk1Mjc2NTcsMC4xNTQxMzMwMDE5LDAuMDYwOTIzOTY2MiwwLjI0OTE1ODcxNjYsMC4xODkwNDgyMjMyLDAuMDM0OTE1MjIxMwpIb3VzZWhvbGQsMSxwdXJjaGFzZXMsMTUwMCwxMjgzLDIxNywwLDAuODU1MzMzMzMzMywzLjI5MDQwMDAwMDAsMy4xNDA0NTk5MTMwLDMuMjc2MjU4NTQ1NywwLjEzNTc5ODYzMjcsMC4wNTA5MjQxNzQ1LDAuMjM0OTI1NjExNiwwLjE0MTE5ODQ2MjksMC4wMDUzOTk4MzAyCkhvdXNlaG9sZCwxLHNwZW5kX2tlcywxNTAwLDEyODMsMjE3LDAsMC44NTUzMzMzMzMzLDU4MS4yMDkwNjY2NjY3LDU2MC45ODQxNTE2NDcwLDU4MS40NjM5NTI3NjU3LDIwLjQ3OTgwMTExODcsOS44MDQ4NTc1NzYyLDMxLjI1NjY2ODYzNjYsMjEuNDgyNzM5OTQ1MCwxLjAwMjkzODgyNjMKSG91c2Vob2xkLDIsdmVnX2RheXMsMTUwMCwxMjQ0LDI1NiwxNzUsMC44MjkzMzMzMzMzLDQuMTI0NTMzMzMzMywzLjc5NDI0MDAwMDAsNC4xNDg0ODAwMDAwLDAuMzU0MjQwMDAwMCwwLjI2NjMwNjc2ODIsMC40MzczNjMxODA4LDAuMzczODcwNjIxOSwwLjAxOTYzMDYyMTkKSG91c2Vob2xkLDIscHVyY2hhc2VzLDE1MDAsMTI0NCwyNTYsMTc1LDAuODI5MzMzMzMzMywzLjMwNDUzMzMzMzMsMy4xNTI2NDAwMDAwLDMuMzMyMTYwMDAwMCwwLjE3OTUyMDAwMDAsMC4wOTIyNTY1MDU5LDAuMjczNDEzMzYyNSwwLjE4MTI1MTI2MDUsMC4wMDE3MzEyNjA1CkhvdXNlaG9sZCwyLHNwZW5kX2tlcywxNTAwLDEyNDQsMjU2LDE3NSwwLjgyOTMzMzMzMzMsNTk1LjY0NDI2NjY2NjcsNTYxLjg5NDcyMDAwMDAsNTk3Ljc2MjI0MDAwMDAsMzUuODY3NTIwMDAwMCwyNi4wNDg4OTM2ODE0LDQ2LjAwNTYxMDU1NTEsMzYuMzE4MjY3NzUyOSwwLjQ1MDc0Nzc1MjkKSW50ZXJtZWRpYXJ5LDAsdm9sdW1lX2tnLDYwLDYwLDAsMCwxLjAwMDAwMDAwMDAsMTA4OC42MDY2NjY2NjY3LDEwODguNjA2NjY2NjY2NywxMDg4LjYwNjY2NjY2NjcsMC4wMDAwMDAwMDAwLDAuMDAwMDAwMDAwMCwwLjAwMDAwMDAwMDAsMC4wMDAwMDAwMDAwLDAuMDAwMDAwMDAwMApJbnRlcm1lZGlhcnksMCxvdXRsZXRzLDYwLDYwLDAsMCwxLjAwMDAwMDAwMDAsMTMuNjUzMzMzMzMzMywxMy42NTMzMzMzMzMzLDEzLjY1MzMzMzMzMzMsMC4wMDAwMDAwMDAwLDAuMDAwMDAwMDAwMCwwLjAwMDAwMDAwMDAsMC4wMDAwMDAwMDAwLDAuMDAwMDAwMDAwMApJbnRlcm1lZGlhcnksMCxkZWxheV9ob3Vycyw2MCw2MCwwLDAsMS4wMDAwMDAwMDAwLDEyLjAzMzMzMzMzMzMsMTIuMDMzMzMzMzMzMywxMi4wMzMzMzMzMzMzLDAuMDAwMDAwMDAwMCwwLjAwMDAwMDAwMDAsMC4wMDAwMDAwMDAwLDAuMDAwMDAwMDAwMCwwLjAwMDAwMDAwMDAKSW50ZXJtZWRpYXJ5LDEsdm9sdW1lX2tnLDYwLDUxLDksMCwwLjg1MDAwMDAwMDAsMTE1NC45OTMzMzMzMzMzLDExMTMuOTY4NTAzOTM3MCwxMTc0LjkwNTUxMTgxMTAsNjAuOTM3MDA3ODc0MCwyLjEwMDU4NjU1NDYsMTIxLjY3NTU5NTIzODEsNjIuOTgwMTAyNTY0MSwyLjA0MzA5NDY5MDEKSW50ZXJtZWRpYXJ5LDEsb3V0bGV0cyw2MCw1MSw5LDAsMC44NTAwMDAwMDAwLDE0LjA0MDAwMDAwMDAsMTMuODUwMzkzNzAwOCwxNC4zMTQ5NjA2Mjk5LDAuNDY0NTY2OTI5MSwtMC41NzA0MDY1Mzk0LDEuNTQxMzcwOTUwNywwLjQ5NTIzMDc2OTIsMC4wMzA2NjM4NDAxCkludGVybWVkaWFyeSwxLGRlbGF5X2hvdXJzLDYwLDUxLDksMCwwLjg1MDAwMDAwMDAsMTEuMzEzMzMzMzMzMywxMS44ODE4ODk3NjM4LDExLjA5NDQ4ODE4OTAsLTAuNzg3NDAxNTc0OCwtMS41MDAwODc0MTI2LC0wLjAzMDg2ODE1MTQsLTAuNzcwMTUzODQ2MiwwLjAxNzI0NzcyODYKSW50ZXJtZWRpYXJ5LDIsdm9sdW1lX2tnLDYwLDQ5LDExLDYsMC44MTY2NjY2NjY3LDExMzAuODkzMzMzMzMzMywxMTA0LjcxMDc0MzgwMTcsMTE2Mi44NzYwMzMwNTc5LDU4LjE2NTI4OTI1NjIsMTEuNDI2MDAwMDAwMCwxMDQuNDYzMTE0NzU0MSw2MC40MDQyODU3MTQzLDIuMjM4OTk2NDU4MQpJbnRlcm1lZGlhcnksMixvdXRsZXRzLDYwLDQ5LDExLDYsMC44MTY2NjY2NjY3LDE0LjgxMzMzMzMzMzMsMTMuNDYyODA5OTE3NCwxNC45MTczNTUzNzE5LDEuNDU0NTQ1NDU0NSwwLjUxNzQwNTI2MzIsMi4zMjgxMzMzMzMzLDEuNDY2MzQ5MjA2MywwLjAxMTgwMzc1MTgKSW50ZXJtZWRpYXJ5LDIsZGVsYXlfaG91cnMsNjAsNDksMTEsNiwwLjgxNjY2NjY2NjcsMTEuNTI2NjY2NjY2NywxMS44NDI5NzUyMDY2LDExLjQ3OTMzODg0MzAsLTAuMzYzNjM2MzYzNiwtMS4yNzE0NDU0NTI4LDAuNTg5NDI0MjYxMSwtMC4zNTc3Nzc3Nzc4LDAuMDA1ODU4NTg1OQpWZW5kb3IsMCxzYWxlc19rZXMsNjAwLDYwMCwwLDAsMS4wMDAwMDAwMDAwLDE1MjEyLjY3MDAwMDAwMDAsMTUyMTIuNjcwMDAwMDAwMCwxNTIxMi42NzAwMDAwMDAwLDAuMDAwMDAwMDAwMCwwLjAwMDAwMDAwMDAsMC4wMDAwMDAwMDAwLDAuMDAwMDAwMDAwMCwwLjAwMDAwMDAwMDAKVmVuZG9yLDAsc291cmNlcyw2MDAsNjAwLDAsMCwxLjAwMDAwMDAwMDAsNS4xMzgwMDAwMDAwLDUuMTM4MDAwMDAwMCw1LjEzODAwMDAwMDAsMC4wMDAwMDAwMDAwLDAuMDAwMDAwMDAwMCwwLjAwMDAwMDAwMDAsMC4wMDAwMDAwMDAwLDAuMDAwMDAwMDAwMApWZW5kb3IsMCxsb3NzX3BjdCw2MDAsNjAwLDAsMCwxLjAwMDAwMDAwMDAsMTIuOTM2NjY2NjY2NywxMi45MzY2NjY2NjY3LDEyLjkzNjY2NjY2NjcsMC4wMDAwMDAwMDAwLDAuMDAwMDAwMDAwMCwwLjAwMDAwMDAwMDAsMC4wMDAwMDAwMDAwLDAuMDAwMDAwMDAwMApWZW5kb3IsMSxzYWxlc19rZXMsNjAwLDUxNCw4NiwwLDAuODU2NjY2NjY2NywxNTc1NS45MjAwMDAwMDAwLDE1NDE3LjE1MjcxMzE3ODMsMTU2ODYuOTAzODc1OTY5MCwyNjkuNzUxMTYyNzkwNywtNTguOTQzNzE5MDQ5OSw1ODguNTQ2NDc4ODkxNiwzMTQuMjY5NDE0Nzc3Myw0NC41MTgyNTE5ODY2ClZlbmRvciwxLHNvdXJjZXMsNjAwLDUxNCw4NiwwLDAuODU2NjY2NjY2Nyw1LjI1MjAwMDAwMDAsNS4xNjc0NDE4NjA1LDUuMjU5Njg5OTIyNSwwLjA5MjI0ODA2MjAsLTAuMDQwNTU4Njk2MiwwLjIyNDY4OTA4ODYsMC4wOTg3ODUyNjYzLDAuMDA2NTM3MjA0MwpWZW5kb3IsMSxsb3NzX3BjdCw2MDAsNTE0LDg2LDAsMC44NTY2NjY2NjY3LDEyLjE5MjY2NjY2NjcsMTIuODM5NTM0ODgzNywxMi4xNzEzMTc4Mjk1LC0wLjY2ODIxNzA1NDMsLTAuOTUzOTUyMDM1OSwtMC4zODg4MDQyOTIwLC0wLjY4Mjg4ODY3MjYsLTAuMDE0NjcxNjE4NApWZW5kb3IsMixzYWxlc19rZXMsNjAwLDQ5OCwxMDIsNjcsMC44MzAwMDAwMDAwLDE2MjE3Ljc0MjAwMDAwMDAsMTU0NDEuMTQ0MTE1MjkyMiwxNjIzNC45MDcxMjU3MDA2LDc5My43NjMwMTA0MDgzLDQwMy45MTI5NDMyNzM3LDExNzkuODUxNzU1NDgwNyw4NDMuOTg2MjgzNzcwMCw1MC4yMjMyNzMzNjE3ClZlbmRvciwyLHNvdXJjZXMsNjAwLDQ5OCwxMDIsNjcsMC44MzAwMDAwMDAwLDUuMzYxMzMzMzMzMyw1LjE5NTM1NjI4NTAsNS4zODUxMDgwODY1LDAuMTg5NzUxODAxNCwwLjA1MjI5NDY2NDYsMC4zMTk0NjIyODU5LDAuMjAwNDUzODU2MSwwLjAxMDcwMjA1NDYKVmVuZG9yLDIsbG9zc19wY3QsNjAwLDQ5OCwxMDIsNjcsMC44MzAwMDAwMDAwLDExLjc1MzMzMzMzMzMsMTIuNzczNDE4NzM1MCwxMS44MDg2NDY5MTc1LC0wLjk2NDc3MTgxNzUsLTEuMjU4Mzc5NjM1NSwtMC42NTk0NTcyODI5LC0wLjk4NDcxMjMyNzIsLTAuMDE5OTQwNTA5OAo=\", BinaryEncoding.Base64), [Delimiter=\",\", Encoding=65001]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"cohort\", type text}, {\"wave\", Int64.Type}, {\"metric\", type text}, {\"interviews\", Int64.Type}, {\"retained\", Int64.Type}, {\"replacements\", Int64.Type}, {\"returned\", Int64.Type}, {\"retention\", type number}, {\"all_mean\", type number}, {\"paired_base\", type number}, {\"paired_now\", type number}, {\"change\", type number}, {\"ci_low\", type number}, {\"ci_high\", type number}, {\"adjusted\", type number}, {\"sensitivity\", type number}}, \"en-US\"),",
+                "    Round = Table.AddColumn(Typed, \"Round\", each if [wave]=0 then \"0  Baseline\" else \"Follow-up \" & Text.From([wave]), type text)",
+                "in",
+                "    Round"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

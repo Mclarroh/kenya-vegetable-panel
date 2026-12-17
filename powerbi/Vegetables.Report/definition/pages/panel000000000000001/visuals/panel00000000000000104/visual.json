@@ -1,0 +1,164 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "panel00000000000000104",
+  "position": {
+    "x": 24,
+    "y": 542,
+    "z": 4,
+    "width": 1232,
+    "height": 160,
+    "tabOrder": 4
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Indicators"
+                    }
+                  },
+                  "Property": "Round"
+                }
+              },
+              "queryRef": "Indicators.Round",
+              "nativeQueryRef": "Round"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Indicators"
+                    }
+                  },
+                  "Property": "Vendor Original"
+                }
+              },
+              "queryRef": "Indicators.Vendor Original",
+              "nativeQueryRef": "Vendor Original"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Indicators"
+                    }
+                  },
+                  "Property": "Vendor Substitutes"
+                }
+              },
+              "queryRef": "Indicators.Vendor Substitutes",
+              "nativeQueryRef": "Vendor Substitutes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Indicators"
+                    }
+                  },
+                  "Property": "Vendor Rejoined"
+                }
+              },
+              "queryRef": "Indicators.Vendor Rejoined",
+              "nativeQueryRef": "Vendor Rejoined"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Indicators"
+                    }
+                  },
+                  "Property": "Vendor Change"
+                }
+              },
+              "queryRef": "Indicators.Vendor Change",
+              "nativeQueryRef": "Vendor Change"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Indicators"
+                    }
+                  },
+                  "Property": "Vendor Lower"
+                }
+              },
+              "queryRef": "Indicators.Vendor Lower",
+              "nativeQueryRef": "Vendor Lower"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Indicators"
+                    }
+                  },
+                  "Property": "Vendor Upper"
+                }
+              },
+              "queryRef": "Indicators.Vendor Upper",
+              "nativeQueryRef": "Vendor Upper"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Indicators"
+                    }
+                  },
+                  "Property": "Vendor Adjusted"
+                }
+              },
+              "queryRef": "Indicators.Vendor Adjusted",
+              "nativeQueryRef": "Vendor Adjusted"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Paired change since baseline and 95% CI | Weekly sales (KES)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

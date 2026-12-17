@@ -1,0 +1,9 @@
+# Interactive Power BI project
+
+Extract the complete repository to a writable directory. On Windows open Vegetables.pbip in Power BI Desktop with Power BI project and enhanced report format support. If prompted, enable those features, restart and reopen. Keep the Report and SemanticModel directories together. Click Refresh to populate the in-memory model, then save a PBIX copy if desired.
+
+There is one page each for households, vendors and intermediaries. The first chart shows retention. Three trend charts show weighted means for all interviews. The bottom table shows original counts, replacements, rejoiners, paired change, interval and adjusted sensitivity estimate for that cohort’s primary outcome. Use a round selection to inspect the table and clear the selection to restore all rounds. Baseline change of zero is by definition.
+
+The Power Query M source embeds outputs/indicators.csv as a UTF-8 base64 snapshot for portability. No local path, gateway or cloud connection is needed. The table has 27 rows at cohort × round × metric grain. DAX measures select one indicator and expect a single round. Totals across rounds intentionally return blank when multiple values occur. These are precomputed statistical estimates. Filtering summary rows cannot recompute standard errors or subgroup estimates.
+
+To update, close Desktop, rerun src/panel.py and src/powerbi.py from the root, reopen and refresh. The generator rewrites project definitions, so save manual changes elsewhere first. If project import is unsupported, import outputs/indicators.csv directly into Desktop with decimal point locale. Filter to exactly one metric and use wave as the axis with all_mean as the value. Compare against outputs/retention.csv and the README. The native project has been schema-checked but has not been opened in Desktop.
