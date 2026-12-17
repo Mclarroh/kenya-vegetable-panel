@@ -7,11 +7,37 @@ How can an interviewer reach every quota while nearly one in six original partic
 
 **Independent, AI-assisted portfolio exercise.** Every interview and result is simulated. The panel sizes reflect a public monitoring brief. No confidential records, client findings or organisational endorsements are involved.
 
-![Three-wave retention and paired changes by cohort](outputs/overview.png)
-
 [Indicator matrix](outputs/indicators.csv) · [Analysis plan](docs/methods.md) · [Data dictionary](docs/dictionary.md) · [Power BI guide](powerbi/README.md) · [Attrition diagnostics](outputs/attrition.csv)
 
+## Power BI dashboards
+
+[Households](#households) · [Vendors](#vendors) · [Market intermediaries](#market-intermediaries)
+
+The cards show the second follow-up. The trend charts include replacements, while the paired changes track original respondents. Select any screenshot to enlarge it.
+
+### Households
+
+At the second follow-up, 1,244 of 1,500 original households participated. Among matched households, vegetable consumption rose by 0.35 days per week from baseline.
+
+[![Household retention and vegetable consumption across three rounds](powerbi/screenshots/households.webp)](powerbi/screenshots/households.webp?raw=true)
+
+[![Household purchase frequency, weekly spending and paired changes with 95% confidence intervals](powerbi/screenshots/households-detail.webp)](powerbi/screenshots/households-detail.webp?raw=true)
+
+### Vendors
+
+Weekly sales averaged KES 16,217.74 across all interviews at the second follow-up. The 498 returning vendors recorded an average increase of KES 793.76 from baseline.
+
+[![Vendor retention, sales, number of suppliers and stock loss](powerbi/screenshots/vendors.png)](powerbi/screenshots/vendors.png?raw=true)
+
+### Market intermediaries
+
+Weekly volume peaked at the first follow-up. At the second follow-up, the 49 returning intermediaries handled 58.17 kg more per week on average than at baseline.
+
+[![Intermediary retention, weekly volume, outlets served and delivery delays](powerbi/screenshots/intermediaries.webp)](powerbi/screenshots/intermediaries.webp?raw=true)
+
 ## What changed in the simulation?
+
+![Three-wave retention and paired changes by cohort](outputs/overview.png)
 
 | Cohort | Baseline | Original at follow-up 1 | Original at follow-up 2 | Rejoined at follow-up 2 |
 |---|---:|---:|---:|---:|

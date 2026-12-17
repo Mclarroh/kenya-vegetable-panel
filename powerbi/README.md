@@ -31,3 +31,29 @@ The executive layout retains the original semantic model. On 17 December 2026 th
 To reproduce, open DAX query view after refreshing the model. Create a new query, paste the entire [verification query](../tests/powerbi.dax) and select **Run**. The query evaluates 33 measures for each of three rounds against fixed reference values from the original synthetic indicator matrix. A blank result or an absolute difference greater than 0.000001 fails a check. Review the Failed checks column if a measure differs.
 
 The check covers the model values under round filters. It does not test every visual interaction, independently validate the underlying statistical methods or execute Stata. If the data change, investigate differences before revising the reference values.
+
+## Power BI dashboards
+
+[Households](#households) · [Vendors](#vendors) · [Market intermediaries](#market-intermediaries)
+
+The cards show the second follow-up. The trend charts include replacements, while the paired changes track original respondents. Select any screenshot to enlarge it.
+
+### Households
+
+At the second follow-up, 1,244 of 1,500 original households participated. Among matched households, vegetable consumption rose by 0.35 days per week from baseline.
+
+[![Household retention and vegetable consumption across three rounds](screenshots/households.webp)](screenshots/households.webp?raw=true)
+
+[![Household purchase frequency, weekly spending and paired changes with 95% confidence intervals](screenshots/households-detail.webp)](screenshots/households-detail.webp?raw=true)
+
+### Vendors
+
+Weekly sales averaged KES 16,217.74 across all interviews at the second follow-up. The 498 returning vendors recorded an average increase of KES 793.76 from baseline.
+
+[![Vendor retention, sales, number of suppliers and stock loss](screenshots/vendors.png)](screenshots/vendors.png?raw=true)
+
+### Market intermediaries
+
+Weekly volume peaked at the first follow-up. At the second follow-up, the 49 returning intermediaries handled 58.17 kg more per week on average than at baseline.
+
+[![Intermediary retention, weekly volume, outlets served and delivery delays](screenshots/intermediaries.webp)](screenshots/intermediaries.webp?raw=true)
